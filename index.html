@@ -261,10 +261,6 @@
         LinkedIn
       </a>
     </div>
-    <div class="reveal mt-6 flex flex-wrap items-center justify-center gap-3 text-sm text-white/70">
-      <span id="email-text" class="select-all">victorjustovaquero@gmail.com</span>
-      <button id="copy-email" type="button" class="btn rounded-full border border-white/20 px-3 py-1 text-xs font-semibold text-white hover:border-white/50 hover:bg-white/5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-sky active:bg-white/10">Copy</button>
-    </div>
   </div>
   <footer class="relative z-10 border-t border-white/10 bg-midnight">
     <div class="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 px-6 py-8 text-xs text-white/50 sm:flex-row">
@@ -384,13 +380,6 @@ $('hero-title').textContent = CONTENT.heroTitle;
 $('hero-summary').textContent = CONTENT.heroSummary;
 if (CONTENT.cvUrl) $('cv-link').href = CONTENT.cvUrl; else $('cv-link').remove();
 $('email-link').href = 'mailto:' + CONTENT.email + '?subject=' + encodeURIComponent('Hello Victor');
-$('email-text').textContent = CONTENT.email;
-$('copy-email').addEventListener('click', async () => {
-  const b = $('copy-email');
-  try { await navigator.clipboard.writeText(CONTENT.email); b.textContent = 'Copied'; }
-  catch { window.getSelection().selectAllChildren($('email-text')); b.textContent = 'Press ⌘C'; }
-  setTimeout(() => { b.textContent = 'Copy'; }, 2000);
-});
 $('linkedin-link').href = CONTENT.linkedin;
 $('about-headline').textContent = CONTENT.aboutHeadline;
 $('year').textContent = new Date().getFullYear();
