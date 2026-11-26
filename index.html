@@ -1,0 +1,461 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Victor Justo · AI, Innovation, Transformation</title>
+<meta name="description" content="Victor Justo. Technology and business transformation executive in London. Driving business value through AI, innovation and transformation." />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 84 48'%3E%3Crect width='84' height='48' fill='%230B1F3B'/%3E%3Cpath d='M4 44 22 22 30.5 30.5M20 44 48 8 80 44' fill='none' stroke='%23fff' stroke-width='5' stroke-linejoin='miter'/%3E%3C/svg%3E" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          midnight: { DEFAULT: '#0B1F3B', 950: '#061428', 800: '#122B4F' },
+          deep: '#1E3A8A',
+          slateblue: '#2F5E8C',
+          sky: { DEFAULT: '#38BDF6', 300: '#7DD3FA', 600: '#1FA6E0' },
+          stone: '#E2E8F0',
+          cloud: '#F1F5F9',
+          sunrise: '#F8E6D3',
+          accent: '#D8A06A',
+        },
+        fontFamily: {
+          display: ['Montserrat', 'system-ui', 'sans-serif'],
+          sans: ['Inter', 'system-ui', 'sans-serif'],
+        },
+      },
+    },
+  };
+</script>
+<style>
+  :root {
+    --ease-spring: cubic-bezier(.16, 1, .3, 1);
+    --space-section: clamp(5rem, 10vw, 8rem);
+    --shadow-elevated: 0 1px 2px rgba(11,31,59,.04), 0 4px 12px rgba(11,31,59,.06), 0 16px 32px -8px rgba(11,31,59,.08);
+    --shadow-floating: 0 2px 4px rgba(11,31,59,.05), 0 12px 24px rgba(11,31,59,.08), 0 32px 64px -16px rgba(47,94,140,.28);
+  }
+  html { scroll-behavior: smooth; }
+  body { line-height: 1.7; -webkit-font-smoothing: antialiased; }
+  .tight { letter-spacing: -0.03em; line-height: 1.05; }
+  .eyebrow { font-family: Montserrat, sans-serif; font-weight: 600; font-size: .75rem; letter-spacing: .28em; text-transform: uppercase; }
+  .wordmark { font-family: Montserrat, sans-serif; font-weight: 500; letter-spacing: .32em; text-transform: uppercase; }
+  .section { padding-block: var(--space-section); }
+
+  /* Hero sky: layered radial gradients (dawn glow + deep blue) */
+  .sky-bg {
+    background:
+      radial-gradient(45% 40% at 88% 8%, rgba(248,230,211,.30) 0%, rgba(216,160,106,.10) 35%, transparent 70%),
+      radial-gradient(60% 55% at 70% 0%, rgba(47,94,140,.55) 0%, transparent 70%),
+      radial-gradient(50% 50% at 0% 30%, rgba(30,58,138,.45) 0%, transparent 70%),
+      linear-gradient(180deg, #0F2A52 0%, #0B1F3B 70%);
+  }
+  .grain::after {
+    content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .10; mix-blend-mode: overlay; z-index: 1;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+  .light-bg {
+    background:
+      radial-gradient(50% 40% at 100% 0%, rgba(56,189,246,.08) 0%, transparent 70%),
+      radial-gradient(40% 40% at 0% 100%, rgba(248,230,211,.45) 0%, transparent 70%),
+      #F1F5F9;
+  }
+
+  .card { box-shadow: var(--shadow-elevated); transition: transform .5s var(--ease-spring), box-shadow .5s var(--ease-spring); }
+  .card:hover { transform: translateY(-4px); box-shadow: var(--shadow-floating); }
+
+  .btn { transition: transform .4s var(--ease-spring), background-color .2s ease, color .2s ease, border-color .2s ease; }
+  .btn:hover { transform: translateY(-2px); }
+  .btn:active { transform: translateY(0) scale(.97); }
+  .btn:focus-visible, .link:focus-visible { outline: 2px solid #38BDF6; outline-offset: 3px; border-radius: 9999px; }
+  .card:focus-visible { outline: 2px solid #38BDF6; outline-offset: 3px; border-radius: 1rem; }
+
+  .link { position: relative; transition: color .2s ease; }
+  .link::after { content: ""; position: absolute; left: 0; right: 0; bottom: -4px; height: 2px; background: #38BDF6; transform: scaleX(0); transform-origin: left; transition: transform .4s var(--ease-spring); }
+  .link:hover::after, .link:focus-visible::after { transform: scaleX(1); }
+  .link:active { opacity: .7; }
+
+  .reveal { opacity: 0; transform: translateY(24px); transition: opacity .9s var(--ease-spring), transform .9s var(--ease-spring); }
+  .reveal.in { opacity: 1; transform: none; }
+  @media (prefers-reduced-motion: reduce) {
+    .reveal { opacity: 1; transform: none; transition: none; }
+    html { scroll-behavior: auto; }
+  }
+
+  #nav { transition: background-color .3s ease, box-shadow .3s ease; }
+  .nav-scrolled { background: rgba(11,31,59,.85); backdrop-filter: blur(14px); box-shadow: 0 1px 0 rgba(255,255,255,.06), 0 12px 32px -12px rgba(0,0,0,.4); }
+  .timeline-dot { box-shadow: 0 0 0 6px rgba(56,189,246,.15); }
+  .slash { color: #38BDF6; font-weight: 400; margin-inline: .6em; }
+</style>
+</head>
+<body class="bg-cloud font-sans text-midnight">
+
+<!-- Reusable mountain logo mark -->
+<svg width="0" height="0" class="absolute" aria-hidden="true">
+  <symbol id="mark" viewBox="0 0 84 48">
+    <path d="M4 44 22 22 30.5 30.5M20 44 48 8 80 44" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linejoin="miter" stroke-linecap="square"/>
+  </symbol>
+</svg>
+
+<!-- NAV -->
+<header id="nav" class="fixed inset-x-0 top-0 z-50">
+  <nav class="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
+    <a href="#top" class="btn link flex items-center gap-3 text-white" aria-label="Victor Justo, home">
+      <svg class="h-6 w-10"><use href="#mark"/></svg>
+      <span class="hidden h-5 w-px bg-white/30 sm:block"></span>
+      <span class="wordmark hidden text-sm sm:inline">Victor Justo</span>
+    </a>
+    <div class="hidden items-center gap-8 text-sm font-medium text-white/80 md:flex">
+      <a href="#about" class="link hover:text-white">About</a>
+      <a href="#experience" class="link hover:text-white">Experience</a>
+      <a href="#pillars" class="link hover:text-white">Expertise</a>
+      <a href="#contact" class="link hover:text-white">Contact</a>
+    </div>
+    <a href="#contact" class="btn rounded-full bg-sky px-5 py-2.5 text-sm font-semibold text-midnight hover:bg-sky-300 active:bg-sky-600">Get in touch</a>
+  </nav>
+</header>
+
+<main id="top">
+
+<!-- HERO -->
+<section class="sky-bg grain relative isolate overflow-hidden text-white">
+  <!-- Mountain range: layered ridges with mist -->
+  <svg class="pointer-events-none absolute inset-x-0 bottom-0 h-[42%] w-full" viewBox="0 0 1440 500" preserveAspectRatio="none" aria-hidden="true">
+    <defs>
+      <linearGradient id="r1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4C7BA8" stop-opacity=".22"/><stop offset="1" stop-color="#2F5E8C" stop-opacity=".1"/></linearGradient>
+      <linearGradient id="r2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2F5E8C" stop-opacity=".42"/><stop offset="1" stop-color="#1E3A8A" stop-opacity=".1"/></linearGradient>
+      <linearGradient id="r3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#173563" stop-opacity=".85"/><stop offset="1" stop-color="#0B1F3B"/></linearGradient>
+      <linearGradient id="r4" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0D2446"/><stop offset="1" stop-color="#0B1F3B"/></linearGradient>
+      <linearGradient id="mist" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9CC3E6" stop-opacity="0"/><stop offset=".6" stop-color="#9CC3E6" stop-opacity=".12"/><stop offset="1" stop-color="#9CC3E6" stop-opacity="0"/></linearGradient>
+    </defs>
+    <path fill="url(#r1)" d="M0 230 L90 170 L160 200 L260 110 L330 160 L420 90 L520 170 L600 130 L700 190 L800 120 L880 60 L960 140 L1040 100 L1130 170 L1220 80 L1300 130 L1380 100 L1440 140 V500 H0Z"/>
+    <rect y="150" width="1440" height="150" fill="url(#mist)"/>
+    <path fill="url(#r2)" d="M0 300 L120 230 L200 270 L320 190 L420 260 L540 210 L640 280 L760 200 L860 260 L980 190 L1080 250 L1180 210 L1300 270 L1440 220 V500 H0Z"/>
+    <rect y="250" width="1440" height="120" fill="url(#mist)"/>
+    <path fill="url(#r3)" d="M0 360 L140 300 L260 350 L380 290 L520 350 L660 310 L780 370 L920 300 L1060 360 L1200 310 L1320 350 L1440 320 V500 H0Z"/>
+    <path fill="url(#r4)" d="M0 430 L180 380 L360 420 L560 370 L760 420 L980 380 L1180 430 L1440 390 V500 H0Z"/>
+  </svg>
+
+  <div class="relative z-10 mx-auto grid min-h-[calc(100svh-7rem)] max-w-6xl items-center gap-12 px-6 pb-20 pt-28 md:grid-cols-12 md:pt-32">
+    <div class="md:col-span-7">
+      <p class="eyebrow reveal text-white/80">AI<span class="slash">/</span>Innovation<span class="slash">/</span>Transformation</p>
+      <h1 class="reveal tight mt-6 font-display text-5xl font-bold sm:text-6xl lg:text-7xl">Victor Justo</h1>
+      <p id="hero-title" class="reveal mt-4 font-display text-lg font-medium text-sky sm:text-xl"></p>
+      <p class="reveal mt-6 max-w-xl font-display text-2xl font-semibold leading-snug text-white sm:text-3xl" style="letter-spacing:-0.02em">Driving business value through AI, innovation and transformation.</p>
+      <div class="reveal mt-6 h-[3px] w-16 bg-sky"></div>
+      <p id="hero-summary" class="reveal mt-6 max-w-xl text-base text-white/70 sm:text-lg"></p>
+      <div class="reveal mt-10 flex flex-wrap gap-4">
+        <a href="#experience" class="btn rounded-full bg-sky px-7 py-3.5 text-sm font-semibold text-midnight shadow-[0_8px_24px_-8px_rgba(56,189,246,.6)] hover:bg-sky-300 active:bg-sky-600">View experience</a>
+        <a id="cv-link" href="#" class="btn rounded-full border border-white/25 px-7 py-3.5 text-sm font-semibold text-white hover:border-white/60 hover:bg-white/5 active:bg-white/10">Download CV</a>
+      </div>
+      <div class="reveal mt-10 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-white/60">
+        <svg class="h-4 w-4 text-sky" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>
+        <span class="whitespace-nowrap">London, UK</span> <span class="text-white/30">·</span> <span>Spanish (native) & English (bilingual)</span>
+      </div>
+    </div>
+
+    <!-- Portrait card (floating layer) -->
+    <div class="reveal md:col-span-5">
+      <div class="relative mx-auto max-w-sm">
+        <div class="relative aspect-[4/5] overflow-hidden rounded-2xl border border-white/10 bg-midnight-800 shadow-[0_2px_4px_rgba(0,0,0,.2),0_24px_48px_-12px_rgba(0,0,0,.5),0_40px_80px_-24px_rgba(56,189,246,.25)]">
+          <div class="absolute inset-0" style="background:radial-gradient(70% 50% at 80% 10%,rgba(248,230,211,.22),transparent 70%),radial-gradient(70% 60% at 30% 30%,rgba(47,94,140,.6),transparent 70%),linear-gradient(170deg,#173563,#061428)"></div>
+          <svg class="absolute inset-x-0 bottom-0 h-1/2 w-full" viewBox="0 0 400 250" preserveAspectRatio="none" aria-hidden="true">
+            <path fill="#2F5E8C" fill-opacity=".35" d="M0 120 60 80 110 105 180 40 240 95 300 60 360 100 400 80V250H0Z"/>
+            <path fill="#122B4F" fill-opacity=".8" d="M0 170 80 130 150 160 230 115 310 160 400 130V250H0Z"/>
+          </svg>
+          <svg class="absolute left-6 top-6 h-5 w-9 text-white"><use href="#mark"/></svg>
+          <div class="absolute left-1/2 top-[38%] -translate-x-1/2 -translate-y-1/2">
+            <div class="absolute -inset-3 rounded-full border border-sky/40"></div>
+            <div class="relative h-48 w-48 overflow-hidden rounded-full ring-4 ring-sky shadow-[0_16px_40px_-8px_rgba(56,189,246,.45)] sm:h-52 sm:w-52">
+              <img src="images/portrait-modern.png" alt="Victor Justo" class="h-full w-full scale-[1.04] object-cover" />
+            </div>
+          </div>
+          <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent"></div>
+          <div class="absolute inset-x-0 bottom-0 p-6">
+            <div class="mb-4 h-[2px] w-12 bg-sky"></div>
+            <p class="font-display text-base font-semibold leading-snug" id="hero-role"></p>
+            <p class="mt-1 text-sm text-white/70" id="hero-org"></p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Stats strip -->
+  <div class="relative z-10 border-t border-white/10 bg-midnight/70 backdrop-blur">
+    <dl id="stats" class="mx-auto grid max-w-6xl grid-cols-2 gap-y-8 px-6 py-10 md:grid-cols-4"></dl>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about" class="section light-bg relative">
+  <div class="mx-auto grid max-w-6xl gap-12 px-6 md:grid-cols-12">
+    <div class="md:col-span-4">
+      <p class="eyebrow reveal text-slateblue">About</p>
+      <div class="reveal mt-4 h-[3px] w-16 bg-sky"></div>
+    </div>
+    <div class="md:col-span-8">
+      <h2 class="reveal tight font-display text-3xl font-bold text-midnight sm:text-4xl" id="about-headline"></h2>
+      <div id="about-body" class="reveal mt-6 space-y-5 text-lg text-midnight/70"></div>
+      <ul id="personality" class="reveal mt-8 flex flex-wrap gap-2.5"></ul>
+      <ul id="awards" class="reveal mt-4 flex flex-wrap gap-3"></ul>
+    </div>
+    <div class="md:col-span-12">
+      <div id="highlights" class="reveal grid gap-5 md:grid-cols-3"></div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience" class="section bg-white">
+  <div class="mx-auto max-w-6xl px-6">
+    <p class="eyebrow reveal text-slateblue">Experience</p>
+    <h2 class="reveal tight mt-4 font-display text-3xl font-bold text-midnight sm:text-4xl">24 years across SaaS, banking and consulting</h2>
+    <ol id="timeline" class="relative mt-14 space-y-6 border-l border-stone pl-8 md:pl-10"></ol>
+  </div>
+</section>
+
+<!-- PILLARS / EXPERTISE -->
+<section id="pillars" class="sky-bg grain relative isolate overflow-hidden text-white">
+  <div class="section relative z-10 mx-auto max-w-6xl px-6">
+    <p class="eyebrow reveal text-sky">Brand pillars</p>
+    <h2 class="reveal tight mt-4 max-w-2xl font-display text-3xl font-bold sm:text-4xl">Where I create value</h2>
+    <div id="pillar-cards" class="mt-14 grid gap-5 md:grid-cols-3"></div>
+  </div>
+</section>
+
+<section id="expertise" class="section light-bg">
+  <div class="mx-auto grid max-w-6xl gap-12 px-6 md:grid-cols-2">
+    <div class="reveal">
+      <p class="eyebrow text-slateblue">Core expertise</p>
+      <ul id="skills" class="mt-6 flex flex-wrap gap-2.5"></ul>
+    </div>
+    <div class="reveal">
+      <p class="eyebrow text-slateblue">Education & professional development</p>
+      <ul id="education" class="mt-6 space-y-4"></ul>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="sky-bg grain relative isolate overflow-hidden text-white">
+  <svg class="pointer-events-none absolute inset-x-0 bottom-0 h-1/2 w-full" viewBox="0 0 1440 300" preserveAspectRatio="none" aria-hidden="true">
+    <path fill="#2F5E8C" fill-opacity=".3" d="M0 160 L160 90 L280 140 L420 60 L560 130 L720 70 L880 140 L1040 80 L1180 140 L1320 90 L1440 120 V300 H0Z"/>
+    <path fill="#0B1F3B" d="M0 230 L200 180 L400 220 L640 170 L880 220 L1120 180 L1440 220 V300 H0Z"/>
+  </svg>
+  <div class="section relative z-10 mx-auto max-w-4xl px-6 text-center">
+    <svg class="reveal mx-auto h-10 w-16 text-white"><use href="#mark"/></svg>
+    <h2 class="reveal tight mt-6 font-display text-4xl font-bold sm:text-5xl">Let's turn technology into <span class="text-sky">real business value.</span></h2>
+    <p class="reveal mx-auto mt-6 max-w-xl text-lg text-white/70">Open to conversations about executive leadership, transformation and AI-enabled delivery.</p>
+    <div class="reveal mt-10 flex flex-wrap justify-center gap-4">
+      <a id="email-link" href="#" class="btn inline-flex items-center gap-2 rounded-full bg-sky px-7 py-3.5 text-sm font-semibold text-midnight shadow-[0_8px_24px_-8px_rgba(56,189,246,.6)] hover:bg-sky-300 active:bg-sky-600">
+        <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+        Email me
+      </a>
+      <a id="linkedin-link" href="#" target="_blank" rel="noopener" class="btn inline-flex items-center gap-2 rounded-full border border-white/25 px-7 py-3.5 text-sm font-semibold text-white hover:border-white/60 hover:bg-white/5 active:bg-white/10">
+        <svg class="h-4 w-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.75h4v11H3zM9.5 9.75h3.8v1.5h.05c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.78 2.65 4.78 6.1v5.45h-4v-4.83c0-1.15-.02-2.63-1.6-2.63-1.6 0-1.85 1.25-1.85 2.55v4.91h-4z"/></svg>
+        LinkedIn
+      </a>
+    </div>
+  </div>
+  <footer class="relative z-10 border-t border-white/10 bg-midnight">
+    <div class="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 px-6 py-8 text-xs text-white/50 sm:flex-row">
+      <p class="tracking-[0.3em]">AI<span class="slash">/</span>INNOVATION<span class="slash">/</span>TRANSFORMATION</p>
+      <p>© <span id="year"></span> Victor Justo · London</p>
+    </div>
+  </footer>
+</section>
+
+</main>
+
+<script>
+/* =============================================================
+   CONTENT: edit here. Source: CV (True Search version) + brand board 2.
+   ============================================================= */
+const CONTENT = {
+  role: 'Senior Director, Regional Head of Professional Services',
+  roleOrg: 'Zuora · UKI & MEA',
+  heroTitle: 'Technology & Business Transformation Executive',
+  heroSummary: '24 years driving commercial growth, operational performance and enterprise transformation across SaaS, financial services and technology. Now leading AI-enabled change in Professional Services at Zuora.',
+  cvUrl: '',                                    // set to a PDF path to show the "Download CV" button
+  email: 'victorjustovaquero@gmail.com',
+  linkedin: 'https://www.linkedin.com/in/victorjustovaquero',
+  stats: [
+    { value: '24', label: 'Years of experience' },
+    { value: '$6–7M', label: 'Regional P&L owned' },
+    { value: '26 + 10', label: 'Employees + partner consultants' },
+    { value: '30%', label: 'Faster implementations with AI' },
+  ],
+  aboutHeadline: 'Where delivery meets commercial growth.',
+  about: [
+    'I lead Zuora’s Professional Services organisation across UKI and MEA, with full regional P&L ownership, 26 employees and 10 partner consultants across five countries. My track record covers revenue growth, margin improvement, enterprise delivery and operating-model transformation.',
+    'Before Zuora I held senior leadership roles at Oracle and Accenture across the UK, Europe, the US and Latin America, leading payments and core banking programmes for tier-one banks.',
+  ],
+  personality: ['Strategic', 'Innovative', 'Pragmatic', 'People-centric', 'Global', 'Impact-driven'],
+  highlights: [
+    { label: 'AI gains', value: '30% shorter timelines', text: 'Implementation timelines reduced across six regional projects run on the framework.' },
+    { label: 'AI framework', value: 'Co-creator', text: 'Zuora’s agentic implementation framework, from pre-sales through post-sales.' },
+    { label: 'Engagement models', value: 'Guided · Assisted · Led', text: 'Defined the three engagement model packages.' },
+  ],
+  awards: ['Zuora President’s Club 2025', 'Best Global Practice Regional Director 2025'],
+  pillars: [
+    { icon: 'chip', title: 'AI', text: 'Turn emerging technology into real business value.',
+      proof: 'Co-created Zuora’s agentic implementation framework, cutting implementation timelines by 30%.' },
+    { icon: 'layers', title: 'Innovation', text: 'Create, scale and modernise for a competitive advantage.',
+      proof: 'Defined the Guided, Assisted and Led engagement models and a blended onshore, nearshore and offshore delivery model.' },
+    { icon: 'peaks', title: 'Transformation', text: 'Drive sustainable growth, efficiency and impact at scale.',
+      proof: '24 years transforming SaaS, payments and core banking for Barclays, Santander, HSBC, ING and more.' },
+  ],
+  experience: [
+    { company: 'Zuora', location: 'London', period: 'Apr 2017 – Present',
+      roles: [
+        { title: 'Senior Director, Regional Head of Professional Services', period: 'Oct 2024 – Present' },
+        { title: 'Practice Director, Regional Head of Professional Services', period: 'May 2022 – Oct 2024' },
+        { title: 'Client Director, UKI and Nordics', period: 'May 2019 – May 2022' },
+        { title: 'Principal Client Partner', period: 'Apr 2017 – May 2019' },
+      ],
+      points: [
+        'Own a $6–7M regional P&L across UKI and MEA, leading 26 employees and 10 partner consultants across five countries.',
+        'Co-created Zuora’s agentic implementation framework; adopted across six regional projects, cutting implementation timelines by 30%.',
+        'Improved utilisation by 6% through a blended onshore, nearshore and offshore delivery model.',
+        'Executive sponsor for strategic accounts including Siemens Healthineers, Barclays, Santander, AVEVA, Sage, DAZN and BAE Systems.',
+        'Recovered a stalled partner-led Billing and Revenue implementation and took it live; the customer then bought additional products.',
+      ] },
+    { company: 'Oracle', location: 'London', period: 'Feb 2015 – Apr 2017',
+      roles: [{ title: 'Director, Professional Services – Financial Services (UK & Europe)' }],
+      points: [
+        'Led delivery of Oracle Financial Services analytical applications across 10 tier-one banks, including ING, HSBC, Mizuho and Sberbank.',
+        'Migrated four data environments, reducing regulatory reporting cycle time by 20%.',
+        'Built a Professional Services delivery playbook adopted across EMEA.',
+      ] },
+    { company: 'Accenture', location: 'UK, US & Latin America', period: 'Sep 2006 – Feb 2015',
+      roles: [{ title: 'Senior Manager, Consulting', note: 'Promoted from Senior Consultant (2006) and Manager (2009)' }],
+      points: [
+        'Led payments and core banking transformation for Barclays, Santander UK, Santander US, Alliance & Leicester and Banco Ripley (Chile).',
+        'Led the payments workstream in a US core banking migration of 20 million customers onto Santander’s platform.',
+        'Helped define Santander UK’s payment hub, replacing six applications; led the UK Faster Payments workstream at Barclays.',
+        'Rated Outstanding Performance in six of nine years.',
+      ] },
+    { company: 'Earlier career', location: 'Spain', period: '2002 – 2006',
+      roles: [
+        { title: 'Consultant, everis (now NTT DATA)', period: 'Jun 2004 – Sep 2006' },
+        { title: 'Business Analyst, Santander Digital Services', period: 'Jul 2002 – Jun 2004' },
+      ],
+      points: [
+        'Payments lead on BBVA’s Prisma core banking programme.',
+        'Requirements and testing for payment systems at Santander and Banesto.',
+      ] },
+  ],
+  skills: ['Executive Leadership & Business Transformation', 'P&L Ownership & Commercial Growth', 'SaaS & Enterprise Technology', 'AI & Agentic Transformation', 'Global Operations & Delivery', 'Revenue & Margin Optimisation', 'Enterprise Customer Relationships', 'Payments & Financial Services', 'Strategic Partnerships', 'Organisational Scaling', 'EMEA Leadership'],
+  education: [
+    { title: 'AI Applied to Business', org: 'Imperial Business School', year: '2024' },
+    { title: 'Master in Business and Digital Innovation', org: 'ThePowerMBA', year: '2020–2022' },
+    { title: 'PGDip, Innovation and Design Thinking', org: 'Emeritus Business School', year: '2019' },
+    { title: 'PGDip, Digital Business', org: 'Columbia Business School', year: '2018' },
+    { title: 'Certified Associate in Project Management (CAPM)', org: 'PMI', year: '2012' },
+    { title: 'HNC Computer Science', org: 'Juan de la Cierva, Madrid', year: '2000–2002' },
+    { title: 'MSc Industrial Economics and BSc Economics', org: 'Complutense University of Madrid', year: '1996–2001' },
+  ],
+};
+
+/* ---------- icons (brand line style) ---------- */
+const ICONS = {
+  chip: '<rect x="6" y="6" width="12" height="12" rx="1.5"/><rect x="9.5" y="9.5" width="5" height="5"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/>',
+  layers: '<path d="m12 3 9 5-9 5-9-5 9-5z"/><path d="m3 12 9 5 9-5"/><path d="m3 16 9 5 9-5"/>',
+  peaks: '<path d="M2 20 9 11l3 4M6 20l8-12 8 12"/>',
+  award: '<circle cx="12" cy="8" r="6"/><path d="M15.5 13 17 22l-5-3-5 3 1.5-9"/>',
+};
+const svg = (name, cls) => `<svg class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[name]}</svg>`;
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+/* ---------- render ---------- */
+$('hero-role').textContent = CONTENT.role;
+$('hero-org').textContent = CONTENT.roleOrg;
+$('hero-title').textContent = CONTENT.heroTitle;
+$('hero-summary').textContent = CONTENT.heroSummary;
+if (CONTENT.cvUrl) $('cv-link').href = CONTENT.cvUrl; else $('cv-link').remove();
+$('email-link').href = 'mailto:' + CONTENT.email;
+$('linkedin-link').href = CONTENT.linkedin;
+$('about-headline').textContent = CONTENT.aboutHeadline;
+$('year').textContent = new Date().getFullYear();
+
+$('stats').innerHTML = CONTENT.stats.map((s) => `
+  <div class="reveal flex flex-col">
+    <dd class="tight font-display text-3xl font-bold text-white sm:text-4xl">${esc(s.value)}</dd>
+    <dt class="mt-2 max-w-[14rem] text-xs uppercase leading-snug tracking-[0.18em] text-white/55">${esc(s.label)}</dt>
+  </div>`).join('');
+
+$('about-body').innerHTML = CONTENT.about.map((p) => `<p>${esc(p)}</p>`).join('');
+
+$('personality').innerHTML = CONTENT.personality.map((p) =>
+  `<li class="rounded-full bg-slateblue/10 px-4 py-1.5 font-display text-sm font-semibold text-slateblue">${esc(p)}</li>`).join('');
+
+$('awards').innerHTML = CONTENT.awards.map((a) => `
+  <li class="flex items-center gap-2 rounded-full bg-midnight px-4 py-2 text-sm font-medium text-white">
+    ${svg('award', 'h-4 w-4 text-accent')}${esc(a)}</li>`).join('');
+
+$('highlights').innerHTML = CONTENT.highlights.map((h) => `
+  <div class="card rounded-2xl border border-white bg-white p-6" tabindex="0">
+    <p class="eyebrow !text-[0.65rem] text-slateblue">${esc(h.label)}</p>
+    <p class="mt-2 font-display text-xl font-bold text-midnight" style="letter-spacing:-0.02em">${esc(h.value)}</p>
+    <p class="mt-2 text-sm leading-relaxed text-midnight/60">${esc(h.text)}</p>
+  </div>`).join('');
+
+$('timeline').innerHTML = CONTENT.experience.map((e) => `
+  <li class="reveal relative">
+    <span class="timeline-dot absolute -left-[39px] top-9 h-3 w-3 rounded-full bg-sky md:-left-[47px]"></span>
+    <article class="card rounded-2xl border border-stone bg-white p-6 sm:p-8" tabindex="0">
+      <div class="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between">
+        <h3 class="font-display text-2xl font-bold uppercase text-midnight" style="letter-spacing:.06em">${esc(e.company)}</h3>
+        <p class="text-sm text-midnight/55">${esc(e.location)} · <span class="font-medium text-slateblue">${esc(e.period)}</span></p>
+      </div>
+      <div class="mt-4 space-y-1.5">
+        ${e.roles.map((r) => `<div class="flex flex-col sm:flex-row sm:items-baseline sm:justify-between sm:gap-6">
+          <p class="font-semibold text-midnight">${esc(r.title)}</p>
+          ${r.period ? `<p class="flex-none text-sm text-midnight/55">${esc(r.period)}</p>` : ''}
+        </div>${r.note ? `<p class="text-sm italic text-midnight/55">${esc(r.note)}</p>` : ''}`).join('')}
+      </div>
+      <ul class="mt-5 space-y-2 text-midnight/75">
+        ${e.points.map((p) => `<li class="flex gap-3"><span class="mt-[11px] h-1.5 w-1.5 flex-none rounded-full bg-sky"></span><span>${esc(p)}</span></li>`).join('')}
+      </ul>
+    </article>
+  </li>`).join('');
+
+$('pillar-cards').innerHTML = CONTENT.pillars.map((p, i) => `
+  <div class="card reveal rounded-2xl border border-white/10 bg-white/[0.06] p-8 backdrop-blur" tabindex="0" style="transition-delay:${i * 80}ms;box-shadow:0 1px 0 rgba(255,255,255,.06) inset,0 24px 48px -16px rgba(0,0,0,.45)">
+    <div class="text-sky">${svg(p.icon, 'h-10 w-10')}</div>
+    <h3 class="mt-6 font-display text-2xl font-bold">${esc(p.title)}</h3>
+    <p class="mt-2 text-white/80">${esc(p.text)}</p>
+    <div class="my-5 h-px bg-white/10"></div>
+    <p class="text-sm text-white/60">${esc(p.proof)}</p>
+  </div>`).join('');
+
+$('skills').innerHTML = CONTENT.skills.map((s) =>
+  `<li class="rounded-full border border-stone bg-white px-4 py-1.5 text-sm font-medium text-midnight shadow-[0_1px_2px_rgba(11,31,59,.04)]">${esc(s)}</li>`).join('');
+
+$('education').innerHTML = CONTENT.education.map((e) => `
+  <li class="flex items-start justify-between gap-4 border-b border-stone pb-4">
+    <div><p class="font-semibold text-midnight">${esc(e.title)}</p><p class="text-sm text-midnight/55">${esc(e.org)}</p></div>
+    <span class="flex-none text-sm font-medium text-slateblue">${esc(e.year)}</span>
+  </li>`).join('');
+
+/* ---------- interactions ---------- */
+const nav = $('nav');
+const onScroll = () => nav.classList.toggle('nav-scrolled', window.scrollY > 24);
+window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
+
+const io = new IntersectionObserver((entries) => {
+  entries.forEach((en) => { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } });
+}, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+document.querySelectorAll('.reveal').forEach((el, i) => {
+  if (!el.style.transitionDelay && el.closest('section')?.querySelector('h1')) el.style.transitionDelay = (i * 70) + 'ms';
+  io.observe(el);
+});
+</script>
+</body>
+</html>
