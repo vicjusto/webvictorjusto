@@ -122,7 +122,9 @@
 <main id="top">
 
 <!-- HERO -->
-<section class="sky-bg grain relative isolate overflow-hidden text-white">
+<section id="hero" class="sky-bg grain relative isolate overflow-hidden text-white">
+  <!-- Kinetic grid: warps toward the cursor, ripples on click (vanilla port of KineticGrid) -->
+  <canvas id="kinetic-grid" class="pointer-events-none absolute inset-0 h-full w-full" aria-hidden="true"></canvas>
   <!-- Mountain range: layered ridges with mist -->
   <svg class="pointer-events-none absolute inset-x-0 bottom-0 h-[42%] w-full" viewBox="0 0 1440 500" preserveAspectRatio="none" aria-hidden="true">
     <defs>
@@ -443,6 +445,106 @@ $('education').innerHTML = CONTENT.education.map((e) => `
     <div><p class="font-semibold text-midnight">${esc(e.title)}</p><p class="text-sm text-midnight/55">${esc(e.org)}</p></div>
     <span class="flex-none text-sm font-medium text-slateblue">${esc(e.year)}</span>
   </li>`).join('');
+
+/* ---------- kinetic grid (hero background) ---------- */
+(() => {
+  const canvas = document.getElementById('kinetic-grid');
+  const hero = document.getElementById('hero');
+  if (!canvas || !hero || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const ctx = canvas.getContext('2d');
+
+  const CELL = 60, RADIUS = 260, MAX_WARP = 24, LERP = 0.08, EDGE = 1.5;
+  const LINE_BASE = { r: 255, g: 255, b: 255, a: 0.07 };
+  const ACTIVE = { r: 56, g: 189, b: 246, a: 0.85 };          // brand Sky #38BDF6
+  const NODE_BASE = { r: 255, g: 255, b: 255, a: 0.14 };
+  const GLOW = '56,189,246';
+  const lerp = (a, b, t) => a + (b - a) * t;
+  const mix = (a, b, t) => `rgba(${Math.round(lerp(a.r, b.r, t))},${Math.round(lerp(a.g, b.g, t))},${Math.round(lerp(a.b, b.b, t))},${lerp(a.a, b.a, t).toFixed(3)})`;
+  const smooth = (x) => x * x * (3 - 2 * x);
+
+  let W = 0, H = 0, dpr = 1, raf = 0, visible = true;
+  const mouse = { x: -9999, y: -9999 }, target = { x: -9999, y: -9999 };
+  const ripples = [];
+
+  function resize() {
+    const r = hero.getBoundingClientRect();
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    W = r.width; H = r.height;
+    canvas.width = W * dpr; canvas.height = H * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+
+  function warp(gx, gy, col, row, cols, rows) {
+    const cp = Math.min(col / EDGE, (cols - 1 - col) / EDGE, 1);
+    const rp = Math.min(row / EDGE, (rows - 1 - row) / EDGE, 1);
+    const pin = cp * cp * rp * rp;
+    const dx = gx - mouse.x, dy = gy - mouse.y, dist = Math.hypot(dx, dy);
+    const prox = Math.max(0, 1 - dist / RADIUS) * pin;
+    let rx = 0, ry = 0;
+    for (const r of ripples) {
+      const rdx = gx - r.x, rdy = gy - r.y, diff = Math.hypot(rdx, rdy) - r.radius;
+      if (Math.abs(diff) < 55) {
+        const k = (1 - Math.abs(diff) / 55) * r.opacity * 18 * pin, a = Math.atan2(rdy, rdx), s = diff < 0 ? 1 : -1;
+        rx += Math.cos(a) * k * s; ry += Math.sin(a) * k * s;
+      }
+    }
+    if (dist < RADIUS && dist > 0 && pin > 0) {
+      const t = dist / RADIUS, e = t < 0.01 ? 0 : (1 - t) * (1 - t) * Math.min(1, dist / 60);
+      const amt = e * MAX_WARP * pin, a = Math.atan2(dy, dx);
+      return { x: gx - Math.cos(a) * amt + rx, y: gy - Math.sin(a) * amt + ry, p: prox };
+    }
+    return { x: gx + rx, y: gy + ry, p: prox };
+  }
+
+  function draw(now) {
+    ctx.clearRect(0, 0, W, H);
+    for (let i = ripples.length - 1; i >= 0; i--) {
+      const r = ripples[i], age = (now - r.born) / 1000;
+      r.radius = Math.max(0, age * 400); r.opacity = Math.max(0, 1 - age * 1.2);
+      if (r.opacity <= 0) ripples.splice(i, 1);
+    }
+    const cols = Math.max(2, Math.ceil(W / CELL)) + 1, rows = Math.max(2, Math.ceil(H / CELL)) + 1;
+    const cw = W / (cols - 1), ch = H / (rows - 1), pts = [];
+    for (let r = 0; r < rows; r++) { pts[r] = []; for (let c = 0; c < cols; c++) pts[r][c] = warp(c * cw, r * ch, c, r, cols, rows); }
+
+    const seg = (a, b) => {
+      const t = smooth((a.p + b.p) / 2);
+      ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y);
+      ctx.strokeStyle = mix(LINE_BASE, ACTIVE, t); ctx.lineWidth = lerp(0.8, 1.5, t); ctx.stroke();
+    };
+    for (let r = 0; r < rows; r++) for (let c = 0; c < cols - 1; c++) seg(pts[r][c], pts[r][c + 1]);
+    for (let c = 0; c < cols; c++) for (let r = 0; r < rows - 1; r++) seg(pts[r][c], pts[r + 1][c]);
+
+    for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) {
+      const p = pts[r][c], t = smooth(p.p), rad = lerp(1.5, 3, t);
+      if (t > 0.3) {
+        const gr = rad + lerp(0, 6, (t - 0.3) / 0.7), g = ctx.createRadialGradient(p.x, p.y, rad * 0.5, p.x, p.y, gr);
+        g.addColorStop(0, `rgba(${GLOW},${(t * 0.35).toFixed(3)})`); g.addColorStop(1, `rgba(${GLOW},0)`);
+        ctx.beginPath(); ctx.arc(p.x, p.y, gr, 0, Math.PI * 2); ctx.fillStyle = g; ctx.fill();
+      }
+      ctx.beginPath(); ctx.arc(p.x, p.y, rad, 0, Math.PI * 2); ctx.fillStyle = mix(NODE_BASE, ACTIVE, t); ctx.fill();
+    }
+    for (const r of ripples) {
+      ctx.beginPath(); ctx.arc(r.x, r.y, r.radius, 0, Math.PI * 2);
+      ctx.strokeStyle = `rgba(${GLOW},${(r.opacity * 0.3).toFixed(3)})`; ctx.lineWidth = 1.5; ctx.stroke();
+    }
+  }
+
+  function loop(now) {
+    mouse.x = lerp(mouse.x, target.x, LERP); mouse.y = lerp(mouse.y, target.y, LERP);
+    draw(now);
+    raf = visible ? requestAnimationFrame(loop) : 0;
+  }
+
+  const local = (e) => { const r = hero.getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top }; };
+  hero.addEventListener('pointermove', (e) => { if (e.pointerType === 'mouse') Object.assign(target, local(e)); });
+  hero.addEventListener('pointerleave', () => { target.x = target.y = -9999; });
+  hero.addEventListener('pointerdown', (e) => { const p = local(e); ripples.push({ x: p.x, y: p.y, radius: 0, opacity: 1, born: performance.now() }); });
+  new ResizeObserver(resize).observe(hero);
+  new IntersectionObserver(([en]) => { visible = en.isIntersecting; if (visible && !raf) raf = requestAnimationFrame(loop); }).observe(hero);
+  resize();
+  raf = requestAnimationFrame(loop);
+})();
 
 /* ---------- interactions ---------- */
 const nav = $('nav');
