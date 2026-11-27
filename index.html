@@ -122,9 +122,9 @@
 <main id="top">
 
 <!-- HERO -->
-<section id="hero" class="sky-bg grain relative isolate overflow-hidden text-white">
+<section id="hero" class="sky-bg grain relative isolate overflow-hidden text-white" data-kinetic>
   <!-- Kinetic grid: warps toward the cursor, ripples on click (vanilla port of KineticGrid) -->
-  <canvas id="kinetic-grid" class="pointer-events-none absolute inset-0 h-full w-full" aria-hidden="true"></canvas>
+  <canvas class="kinetic-grid pointer-events-none absolute inset-0 h-full w-full" aria-hidden="true"></canvas>
   <!-- Mountain range: layered ridges with mist -->
   <svg class="pointer-events-none absolute inset-x-0 bottom-0 h-[42%] w-full" viewBox="0 0 1440 500" preserveAspectRatio="none" aria-hidden="true">
     <defs>
@@ -222,7 +222,8 @@
 </section>
 
 <!-- PILLARS / EXPERTISE -->
-<section id="pillars" class="sky-bg grain relative isolate overflow-hidden text-white">
+<section id="pillars" class="sky-bg grain relative isolate overflow-hidden text-white" data-kinetic>
+  <canvas class="kinetic-grid pointer-events-none absolute inset-0 h-full w-full" aria-hidden="true"></canvas>
   <div class="section relative z-10 mx-auto max-w-6xl px-6">
     <p class="eyebrow reveal text-sky">Brand pillars</p>
     <h2 class="reveal tight mt-4 max-w-2xl font-display text-3xl font-bold sm:text-4xl">Where I create value</h2>
@@ -244,7 +245,8 @@
 </section>
 
 <!-- CONTACT -->
-<section id="contact" class="sky-bg grain relative isolate overflow-hidden text-white">
+<section id="contact" class="sky-bg grain relative isolate overflow-hidden text-white" data-kinetic>
+  <canvas class="kinetic-grid pointer-events-none absolute inset-0 h-full w-full" aria-hidden="true"></canvas>
   <svg class="pointer-events-none absolute inset-x-0 bottom-0 h-1/2 w-full" viewBox="0 0 1440 300" preserveAspectRatio="none" aria-hidden="true">
     <path fill="#2F5E8C" fill-opacity=".3" d="M0 160 L160 90 L280 140 L420 60 L560 130 L720 70 L880 140 L1040 80 L1180 140 L1320 90 L1440 120 V300 H0Z"/>
     <path fill="#0B1F3B" d="M0 230 L200 180 L400 220 L640 170 L880 220 L1120 180 L1440 220 V300 H0Z"/>
@@ -446,11 +448,10 @@ $('education').innerHTML = CONTENT.education.map((e) => `
     <span class="flex-none text-sm font-medium text-slateblue">${esc(e.year)}</span>
   </li>`).join('');
 
-/* ---------- kinetic grid (hero background) ---------- */
-(() => {
-  const canvas = document.getElementById('kinetic-grid');
-  const hero = document.getElementById('hero');
-  if (!canvas || !hero || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+/* ---------- kinetic grid (hero, pillars, contact backgrounds) ---------- */
+function kineticGrid(hero) {
+  const canvas = hero.querySelector('.kinetic-grid');
+  if (!canvas) return;
   const ctx = canvas.getContext('2d');
 
   const CELL = 60, RADIUS = 260, MAX_WARP = 24, LERP = 0.08, EDGE = 1.5;
@@ -544,7 +545,8 @@ $('education').innerHTML = CONTENT.education.map((e) => `
   new IntersectionObserver(([en]) => { visible = en.isIntersecting; if (visible && !raf) raf = requestAnimationFrame(loop); }).observe(hero);
   resize();
   raf = requestAnimationFrame(loop);
-})();
+}
+if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.querySelectorAll('[data-kinetic]').forEach(kineticGrid);
 
 /* ---------- interactions ---------- */
 const nav = $('nav');
